@@ -37,6 +37,7 @@
       <nav class="manager-nav" aria-label="Навигация кабинета">
         <button class="manager-nav-item active" type="button" data-view="overview"><span>◫</span> Обзор</button>
         <button class="manager-nav-item" type="button" data-view="requests"><span>▤</span> Все заявки <b id="sidebarRequestCount">0</b></button>
+        <button class="manager-nav-item" type="button" data-view="clients"><span>♧</span> Клиенты</button>
         <button class="manager-nav-item" type="button" data-view="samples"><span>◇</span> Запросы образцов</button>
         <button class="manager-nav-item" type="button" data-view="employees" data-admin-only hidden><span>♙</span> Сотрудники</button>
       </nav>
@@ -82,6 +83,11 @@
         <div class="request-table-wrap"><table class="request-table"><thead><tr><th>ЗАЯВКА</th><th>КЛИЕНТ</th><th>ТИП ЗАПРОСА</th><th>ДАТА</th><th>СТАТУС</th><th></th></tr></thead><tbody id="requestTableBody"></tbody></table><div class="no-results" id="noResults" hidden>По выбранным условиям заявок не найдено.</div></div>
       </section>
 
+      <section class="manager-view" id="clientsView" data-panel="clients">
+        <div class="list-toolbar"><div><p class="eyebrow">КЛИЕНТСКАЯ БАЗА</p><h2>Клиенты</h2><p>Ручные карточки клиентов и контактные данные.</p></div><button type="button" class="detail-save" id="newClient">＋ Добавить клиента</button></div>
+        <div class="filter-bar"><label class="search-box"><span>⌕</span><input id="clientSearch" type="search" placeholder="Поиск по компании, контакту, телефону, ИНН…"></label></div>
+        <div class="request-table-wrap"><table class="request-table"><thead><tr><th>КОМПАНИЯ</th><th>КОНТАКТ</th><th>ТЕЛЕФОН</th><th>EMAIL</th><th></th></tr></thead><tbody id="clientTableBody"></tbody></table><div class="no-results" id="clientEmpty" hidden>Клиенты не найдены.</div></div>
+      </section>
       <section class="manager-view" id="samplesView" data-panel="samples">
         <div class="list-toolbar"><div><p class="eyebrow">ОБРАЗЦЫ ПРОДУКЦИИ</p><h2>Запросы образцов</h2><p>Обращения, в которых клиент запросил тестовый образец.</p></div></div>
         <div class="sample-summary" id="sampleSummary"></div>
@@ -108,6 +114,21 @@
   <aside class="request-detail" id="requestDetail" aria-label="Карточка заявки" aria-hidden="true">
     <div class="detail-head"><div><span class="section-kicker">КАРТОЧКА ОБРАЩЕНИЯ</span><h2 id="detailNumber">Заявка</h2></div><button class="detail-close" id="detailClose" aria-label="Закрыть">×</button></div>
     <div id="detailContent" class="detail-content"></div>
+  </aside>
+  <div class="detail-backdrop" id="clientBackdrop" hidden></div>
+  <aside class="request-detail" id="clientDetail" aria-label="Карточка клиента" aria-hidden="true">
+    <div class="detail-head"><div><span class="section-kicker">КАРТОЧКА КЛИЕНТА</span><h2 id="clientTitle">Новый клиент</h2></div><button class="detail-close" id="clientClose" type="button" aria-label="Закрыть">×</button></div>
+    <div class="detail-content"><form id="clientForm" class="detail-field">
+      <label>Компания<input name="company_name" required maxlength="200"></label>
+      <label>Контактное лицо<input name="contact_name" maxlength="150"></label>
+      <label>Телефон<input name="phone" type="tel" maxlength="40"></label>
+      <label>Email<input name="email" type="email" maxlength="160"></label>
+      <label>ИНН<input name="inn" maxlength="20"></label>
+      <label>Адрес<input name="address" maxlength="300"></label>
+      <label>Интересующая продукция<input name="product_interest" maxlength="300"></label>
+      <label>Комментарий<textarea name="comment" rows="4" maxlength="2000"></textarea></label>
+      <button type="submit" class="detail-save">Сохранить клиента</button>
+    </form></div>
   </aside>
   <div class="manager-toast" id="managerToast" role="status" aria-live="polite"></div>
   <script type="module" src="manager.js"></script>

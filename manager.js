@@ -20,6 +20,8 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
   let currentProfile = null;
   let requests = [];
   let employees = [];
+  let clients = [];
+  let editingClientId = null;
   let activeRequestId = null;
   let toastTimer = null;
 
@@ -42,9 +44,10 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
     if (view === 'employees' && currentProfile?.role !== 'admin') return;
     $$('[data-panel]').forEach(panel => panel.classList.toggle('active', panel.dataset.panel === view));
     $$('[data-view]').forEach(button => button.classList.toggle('active', button.dataset.view === view));
-    $('#pageTitle').textContent = view === 'overview' ? 'Обзор заявок' : view === 'samples' ? 'Запросы образцов' : view === 'employees' ? 'Сотрудники' : 'Все заявки';
+    $('#pageTitle').textContent = view === 'overview' ? 'Обзор заявок' : view === 'clients' ? 'Клиенты' : view === 'samples' ? 'Запросы образцов' : view === 'employees' ? 'Сотрудники' : 'Все заявки';
     $('#managerSidebar').classList.remove('open');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (view === 'clients') loadClients().catch(error => toast(error.message));
     if (view === 'employees' && currentProfile?.role === 'admin') loadEmployees().catch(error => toast(error.message));
   }
 
@@ -163,6 +166,56 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
     render();
   }
 
+
+  const clientFields = ['company_name','contact_name','phone','email','inn','address','product_interest','comment'];
+  async function loadClients() {
+    const {data,error}=await supabase.from('clients').select(['id',...clientFields].join(',')).order('company_name');
+    if(error) throw error;
+    clients=data || [];
+    renderClients();
+  }
+  function renderClients() {
+    const q=$('#clientSearch').value.trim().toLowerCase();
+    const list=clients.filter(c=>clientFields.some(k=>String(c[k]||'').toLowerCase().includes(q)));
+    $('#clientTableBody').innerHTML=list.map(c=>`<tr><td>${safe(c.company_name)}</td><td>${safe(c.contact_name||'—')}</td><td>${safe(c.phone||'—')}</td><td>${safe(c.email||'—')}</td><td><button type="button" class="row-open" data-client-id="${safe(c.id)}">Открыть →</button></td></tr>`).join('');
+    $('#clientEmpty').hidden=!!list.length;
+  }
+  function openClient(id=null) {
+    const c=id ? clients.find(x=>x.id===id) : {};
+    if(!c) return;
+    editingClientId=id;
+    const form=$('#clientForm');
+    form.reset();
+    clientFields.forEach(k=>{form.elements.namedItem(k).value=c[k]||'';});
+    $('#clientTitle').textContent=id?'Редактировать клиента':'Новый клиент';
+    $('#clientDetail').classList.add('open');
+    $('#clientDetail').setAttribute('aria-hidden','false');
+    $('#clientBackdrop').hidden=false;
+  }
+  function closeClient() {
+    $('#clientDetail').classList.remove('open');
+    $('#clientDetail').setAttribute('aria-hidden','true');
+    $('#clientBackdrop').hidden=true;
+    editingClientId=null;
+  }
+  async function saveClient(event) {
+    event.preventDefault();
+    const form=event.currentTarget;
+    if(!form.reportValidity()) return;
+    const values=Object.fromEntries(clientFields.map(k=>[k,String(form.elements.namedItem(k).value).trim()]));
+    const button=form.querySelector('button');
+    button.disabled=true;
+    try {
+      const query=editingClientId ? supabase.from('clients').update(values).eq('id',editingClientId) : supabase.from('clients').insert(values);
+      const {error}=await query.select('id').single();
+      if(error) throw error;
+      await loadClients();
+      closeClient();
+      toast('Клиент сохранён.');
+    } catch(error) {toast(error.message||'Не удалось сохранить клиента.');}
+    finally {button.disabled=false;}
+  }
+
   async function loadEmployees() {
     if (currentProfile.role !== 'admin') return;
     $('#employeeList').innerHTML = '<p class="no-results">Загружаем сотрудников…</p>';
@@ -255,6 +308,8 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
     $('#managerAuthGate').hidden = false;
     currentProfile = null;
     requests = [];
+    clients = [];
+    closeClient();
     setLoginStatus('Вы вышли из рабочего кабинета.');
   }
 
@@ -305,6 +360,10 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
   });
 
   document.addEventListener('click', async event => {
+    if(event.target.id==='newClient'){openClient();return;}
+    if(event.target.id==='clientClose'||event.target.id==='clientBackdrop'){closeClient();return;}
+    const clientButton=event.target.closest('[data-client-id]');
+    if(clientButton){try{await loadClients();openClient(clientButton.dataset.clientId);}catch(error){toast(error.message);}return;}
     const nav = event.target.closest('[data-view]');
     if (nav) { switchView(nav.dataset.view); return; }
     const go = event.target.closest('[data-go-view]');
@@ -326,7 +385,7 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
   });
 
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeDetail();
+    if (event.key === 'Escape') { closeDetail(); closeClient(); }
     if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-open-request]')) {
       event.preventDefault();
       openDetail(event.target.dataset.openRequest);
@@ -336,6 +395,8 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
   document.addEventListener('visibilitychange', () => { if (!document.hidden && currentProfile) refreshAll(); });
   window.addEventListener('focus', () => { if (currentProfile) refreshAll(); });
   $('#createManagerForm').addEventListener('submit', createManager);
+  $('#clientForm').addEventListener('submit',saveClient);
+  $('#clientSearch').addEventListener('input',renderClients);
   $('#requestSearch').addEventListener('input', renderTable);
   $('#statusFilter').addEventListener('change', renderTable);
   $('#typeFilter').addEventListener('change', renderTable);
