@@ -28,3 +28,11 @@
 .employee-list{display:grid}.employee-row{display:grid;grid-template-columns:minmax(180px,1fr) 110px 90px 100px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #edf1f2}.employee-person{display:flex;align-items:center;gap:9px;min-width:0}.employee-avatar{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:50%;background:#e9f1f3;color:#47788a;font-weight:900}.employee-person b,.employee-person small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.employee-person b{font-size:9px}.employee-person small{margin-top:3px;color:#94a2a6;font-size:8px}.employee-role,.employee-state{font-size:8px;color:#74878f}.employee-state.is-active{color:#4c8a68;font-weight:900}.employee-state.is-disabled{color:#a45e55;font-weight:900}.employee-toggle{padding:7px 8px;border:1px solid #dce5e8;border-radius:6px;background:#fff;color:#587d8b;font:800 8px Manrope,Arial,sans-serif;cursor:pointer}.employee-protected{color:#a3adb0;font-size:8px}
 @media(max-width:900px){.employee-create-card{grid-template-columns:1fr}.employee-row{grid-template-columns:minmax(150px,1fr) 85px 75px 85px;gap:7px}}
 @media(max-width:760px){.manager-auth-card{padding:25px 21px}.employee-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.employee-person{grid-column:1}.employee-role{grid-column:1}.employee-state{grid-column:1}.employee-toggle,.employee-protected{grid-column:2;grid-row:1/4;justify-self:end}.topbar-actions .demo-chip{display:none}}
+
+/* Client card: keep labels and editable fields clearly separated. */
+#clientForm { display: grid; gap: 16px; }
+#clientForm label { display: grid; gap: 7px; color: #536c76; font-size: 12px; font-weight: 700; }
+#clientForm input, #clientForm textarea { display: block; width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid #d7e0e3; border-radius: 8px; background: #fff; color: #203640; font: 500 14px/1.5 Manrope, Arial, sans-serif; outline: none; }
+#clientForm textarea { min-height: 96px; resize: vertical; }
+#clientForm input:focus, #clientForm textarea:focus { border-color: #4c879a; box-shadow: 0 0 0 3px rgba(76,135,154,.16); }
+#clientForm .detail-save { font-size: 12px; }
