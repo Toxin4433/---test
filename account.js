@@ -110,7 +110,10 @@ signupForm.addEventListener('submit', async event => {
     const { data, error } = await supabase.auth.signUp({
       email: String(values.get('email') || '').trim(),
       password,
-      options: { data: { full_name: String(values.get('full_name') || '').trim() } }
+      options: {
+        emailRedirectTo: `${window.location.origin}/account.html`,
+        data: { full_name: String(values.get('full_name') || '').trim() }
+      }
     });
     if (error) throw error;
     if (data.session) {
