@@ -8,7 +8,7 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
     new: { label: 'Новая', cls: 'status-new' },
     progress: { label: 'В работе', cls: 'status-progress' },
     waiting: { label: 'Ожидает клиента', cls: 'status-waiting' },
-    done: { label: 'Завершена', cls: 'status-done' },
+    done: { label: 'Выполнена', cls: 'status-done' },
     cancelled: { label: 'Отменена', cls: 'status-cancelled' }
   };
   const TYPE = { quote: 'Расчёт стоимости', sample: 'Запрос образца', custom: 'Изготовление' };
@@ -90,6 +90,14 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
       <td><button class="row-open" type="button" data-open-request="${safe(request.id)}">Открыть →</button></td>
     </tr>`).join('');
     $('#noResults').hidden = list.length > 0;
+    let archive = $('#completedArchive');
+    if (!archive) {
+      archive = document.createElement('details');
+      archive.id = 'completedArchive';
+      $('#requestTableBody').closest('table').insertAdjacentElement('afterend', archive);
+    }
+    const completed = requests.filter(request => request.status === 'done').sort((a,b) => new Date(b.date)-new Date(a.date));
+    archive.innerHTML = `<summary>История выполненных заказов (${completed.length})</summary>` + completed.map(request => `<p><button type="button" class="row-open" data-open-request="${safe(request.id)}">${safe(request.code)} — ${safe(request.client.company || request.client.name || 'Клиент')} · ${fmtDate(request.date)}</button></p>`).join('');
   }
 
   function renderSamples() {
