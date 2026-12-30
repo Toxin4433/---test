@@ -22,3 +22,8 @@
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr;min-height:auto;padding-top:54px;padding-bottom:40px}.hero-figure{height:420px;grid-row:2}.hero-copy h1{font-size:clamp(2.8rem,9vw,5rem)}}
 @media(max-width:520px){.hero-grid{padding-top:40px}.hero-copy:before{font-size:.62rem}.hero-copy h1{font-size:2.7rem}.hero-buttons .btn{width:100%}.hero-figure{height:330px}.hero-figure figcaption{right:0}}
 @media(prefers-reduced-motion:reduce){.hero-copy,.hero-figure{animation:none}.hero-buttons .btn{transition:none}}
+
+/* Keep the static artwork visible until a verified 3D renderer is available. */
+.hero-figure.has-3d>img{visibility:visible!important;opacity:1!important;display:block!important}
+.hero-figure .preform-3d{display:none!important}
+.hero-copy,.hero-figure{opacity:1!important;animation:none!important;transform:none!important}
