@@ -45,17 +45,20 @@ function renderOrders(orders) {
   const completed = orders.filter(order => ['done','cancelled'].includes(order.status));
   const cards = list => list.map(order => {
     const items = Array.isArray(order.items) ? order.items : [];
-    const itemsMarkup = items.map(item => `<li>${escapeHtml(item.name || 'Позиция')} — ${escapeHtml(item.quantity || 1)} ${escapeHtml(item.unit || 'шт.')}</li>`).join('');
-    return `<article class="customer-order-card">
-      <div class="customer-order-top"><strong>${escapeHtml(order.order_number)}</strong><span class="crm-status-pill">${escapeHtml(formatOrderStatus(order.status))}</span></div>
-      ${order.tracking_code ? `<p>Номер отслеживания: <b>${escapeHtml(order.tracking_code)}</b></p>` : ''}
-      ${order.history ? `<details><summary>История статусов</summary>${order.history.map(h=>`<p>${escapeHtml(dateLabel(h.created_at))} — ${escapeHtml(formatOrderStatus(h.status))}</p>`).join('')}</details>` : ''}
-      <p>${escapeHtml(typeLabel(order.type))} · ${escapeHtml(dateLabel(order.created_at))}</p>
-      <ul class="customer-order-items">${itemsMarkup || '<li>Состав заявки не указан</li>'}</ul>
-      ${order.comment ? `<p><b>Ваш комментарий:</b> ${escapeHtml(order.comment)}</p>` : ''}
-    </article>`;
+    const itemsMarkup = items.map(item => '<li>' + escapeHtml(item.name || 'Позиция') + ' — ' + escapeHtml(item.quantity || 1) + ' ' + escapeHtml(item.unit || 'шт.') + '</li>').join('');
+    const history = Array.isArray(order.history) ? order.history : [];
+    const historyMarkup = history.length ? '<details class="customer-history"><summary>История статусов (' + history.length + ')</summary><ol class="customer-order-timeline">' + history.map((entry,index) => '<li class="' + (index === history.length - 1 ? 'is-current' : '') + '"><span class="customer-timeline-dot" aria-hidden="true"></span><div><b>' + escapeHtml(formatOrderStatus(entry.status)) + '</b><time>' + escapeHtml(dateLabel(entry.created_at)) + '</time></div></li>').join('') + '</ol></details>' : '';
+    const trackingLink = order.tracking_code ? '<a class="customer-track-link" href="tracking.html?code=' + encodeURIComponent(order.tracking_code) + '">Открыть отслеживание <span aria-hidden="true">↗</span></a>' : '';
+    return '<article class="customer-order-card">' +
+      '<div class="customer-order-top"><strong>' + escapeHtml(order.order_number) + '</strong><span class="crm-status-pill">' + escapeHtml(formatOrderStatus(order.status)) + '</span></div>' +
+      (order.tracking_code ? '<p class="customer-tracking-code">Номер отслеживания: <b>' + escapeHtml(order.tracking_code) + '</b></p>' : '') +
+      '<p>' + escapeHtml(typeLabel(order.type)) + ' · ' + escapeHtml(dateLabel(order.created_at)) + '</p>' +
+      '<ul class="customer-order-items">' + (itemsMarkup || '<li>Состав заявки не указан</li>') + '</ul>' +
+      (order.comment ? '<p><b>Ваш комментарий:</b> ' + escapeHtml(order.comment) + '</p>' : '') +
+      historyMarkup + trackingLink + '</article>';
   }).join('');
-  target.innerHTML = `<h2>Текущие заявки</h2>${cards(active) || '<p>Нет активных заявок.</p>'}<details><summary>История выполненных заказов (${completed.length})</summary>${cards(completed) || '<p>Пока нет выполненных заказов.</p>'}</details>`;
+  target.innerHTML = '<h2>Текущие заявки</h2>' + (cards(active) || '<p>Нет активных заявок.</p>') +
+    '<details class="customer-archive"><summary>История выполненных заказов (' + completed.length + ')</summary>' + (cards(completed) || '<p>Пока нет выполненных заказов.</p>') + '</details>';
 }
 
 async function loadDashboard() {
