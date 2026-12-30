@@ -271,12 +271,14 @@ import { getSupabase, getActiveUserProfile } from './auth.js';
         const supabase = await getSupabase();
         const { data: savedOrder, error } = await supabase.rpc('create_order', { p_payload: payload });
         if (error) throw error;
+        if (!savedOrder?.tracking_code) throw new Error('Сервер не вернул номер отслеживания.');
         if (!savedOrder?.order_number) throw new Error('Сервер не вернул номер заявки. Проверьте журнал базы данных.');
 
         const typeLabel = { quote: 'Расчёт стоимости и условий', sample: 'Запрос образцов', custom: 'Индивидуальное изготовление' }[payload.type] || 'Консультация';
         const lines = [
           'ЗАПРОС В ООО «НОВАЯ РЕАЛЬНОСТЬ»',
           `Номер заявки CRM: ${savedOrder.order_number}`,
+          `Номер отслеживания: ${savedOrder.tracking_code}`,
           `Дата: ${new Date().toLocaleString('ru-RU')}`,
           `Тип запроса: ${typeLabel}`,
           '', 'КОНТАКТЫ',
@@ -310,7 +312,7 @@ import { getSupabase, getActiveUserProfile } from './auth.js';
 
         safeWrite([]); renderCart(); updateBadges();
         form.reset(); renderFiles();
-        if (status) status.innerHTML = `<strong>Заявка ${escapeHtml(savedOrder.order_number)} сохранена в CRM.</strong> Менеджер увидит её в рабочем кабинете. Черновик с номером заявки также скачан.`;
+        if (status) status.innerHTML = `<strong>Заявка ${escapeHtml(savedOrder.order_number)} сохранена в CRM.</strong> Номер отслеживания: <b>${escapeHtml(savedOrder.tracking_code)}</b>. Сохраните его для проверки статуса. Черновик с номером заявки также скачан.`;
       } catch (error) {
         console.error('CRM order submit failed:', error);
         if (status) status.textContent = `Не удалось отправить заявку: ${error.message || 'ошибка соединения'}. Данные формы и корзина сохранены на этой странице — попробуйте ещё раз.`;
