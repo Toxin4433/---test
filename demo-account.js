@@ -41,16 +41,16 @@ function renderOrders(orders) {
     target.innerHTML = '<div class="crm-empty">Пока нет заявок, привязанных к вашему аккаунту.<br>Новый запрос можно оформить в Центре заказов после входа.</div>';
     return;
   }
-  target.innerHTML = orders.map(order => {
+  const active = orders.filter(order => !['done','cancelled'].includes(order.status));
+  const completed = orders.filter(order => ['done','cancelled'].includes(order.status));
+  const cards = list => list.map(order => {
     const items = Array.isArray(order.items) ? order.items : [];
-    const itemsMarkup = items.map(item => `<li>${escapeHtml(item.name || 'Позиция')} — ${escapeHtml(item.quantity || 1)} ${escapeHtml(item.unit || 'шт.')}</li>`).join('');
-    return `<article class="customer-order-card">
-      <div class="customer-order-top"><strong>${escapeHtml(order.order_number)}</strong><span class="crm-status-pill">${escapeHtml(formatOrderStatus(order.status))}</span></div>
-      <p>${escapeHtml(typeLabel(order.type))} · ${escapeHtml(dateLabel(order.created_at))}</p>
-      <ul class="customer-order-items">${itemsMarkup || '<li>Состав заявки не указан</li>'}</ul>
-      ${order.comment ? `<p><b>Ваш комментарий:</b> ${escapeHtml(order.comment)}</p>` : ''}
-    </article>`;
+    const itemsMarkup = items.map(item => '<li>' + escapeHtml(item.name || 'Позиция') + ' — ' + escapeHtml(item.quantity || 1) + ' ' + escapeHtml(item.unit || 'шт.') + '</li>').join('');
+    const history = Array.isArray(order.history) ? order.history : [];
+    const historyMarkup = history.length ? '<details class="customer-history"><summary>История статусов (' + history.length + ')</summary><ol class="customer-order-timeline">' + history.map((entry,index) => '<li class="' + (index === history.length - 1 ? 'is-current' : '') + '"><span class="customer-timeline-dot" aria-hidden="true"></span><div><b>' + escapeHtml(formatOrderStatus(entry.status)) + '</b><time>' + escapeHtml(dateLabel(entry.created_at)) + '</time></div></li>').join('') + '</ol></details>' : '';
+    return '<article class="customer-order-card"><div class="customer-order-top"><strong>' + escapeHtml(order.order_number) + '</strong><span class="crm-status-pill">' + escapeHtml(formatOrderStatus(order.status)) + '</span></div><p>' + escapeHtml(typeLabel(order.type)) + ' · ' + escapeHtml(dateLabel(order.created_at)) + '</p><ul class="customer-order-items">' + (itemsMarkup || '<li>Состав заявки не указан</li>') + '</ul>' + (order.comment ? '<p><b>Ваш комментарий:</b> ' + escapeHtml(order.comment) + '</p>' : '') + historyMarkup + '</article>';
   }).join('');
+  target.innerHTML = '<h2>Текущие заявки</h2>' + (cards(active) || '<p>Нет активных заявок.</p>') + '<details class="customer-archive"><summary>История выполненных заказов (' + completed.length + ')</summary>' + (cards(completed) || '<p>Пока нет выполненных заказов.</p>') + '</details>';
 }
 
 async function loadDashboard() {
@@ -69,7 +69,7 @@ async function loadDashboard() {
   $('#customerName').textContent = context.profile.full_name || context.user.email || 'клиент';
   $('#customerEmail').textContent = context.profile.email || context.user.email || '';
   $('#customerOrders').innerHTML = '<div class="crm-loading">Загружаем ваши заявки…</div>';
-  const data = [{order_number:'DEMO-001',status:'new',type:'quote',created_at:'2026-12-29',items:[{name:'ПЭТ-преформа 30 г',quantity:50000,unit:'шт.'}],comment:'Вымышленный заказ'}]; const error=null;
+  const data = [{order_number:'DEMO-001',status:'progress',type:'quote',created_at:'2026-12-29T10:00:00Z',items:[{name:'ПЭТ-преформа 30 г',quantity:50000,unit:'шт.'}],comment:'Демонстрационная заявка в работе.'},{order_number:'DEMO-002',status:'done',type:'sample',created_at:'2026-12-20T12:00:00Z',items:[{name:'Образцы бутылок',quantity:10,unit:'шт.'}],history:[{status:'new',created_at:'2026-12-18T09:10:00Z'},{status:'progress',created_at:'2026-12-19T13:20:00Z'},{status:'done',created_at:'2026-12-20T12:00:00Z'}],comment:'Завершённый демонстрационный запрос.'}]; const error=null;
   if (error) throw error;
   renderOrders(data || []);
   showMessage('');
