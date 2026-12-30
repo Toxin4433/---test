@@ -22,7 +22,13 @@
 @media(max-width:1050px){.main-nav{gap:12px}.header-actions .header-phone{display:none}.category-grid-three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.header-inner{height:76px}.main-nav{background:#111a1a;border-top:1px solid rgba(167,201,107,.2)}.hero{padding:58px 0 74px}.hero h1{font-size:clamp(2.8rem,12vw,4.2rem)}.hero-visual{height:430px;min-height:430px}.category-grid-three{grid-template-columns:1fr}.category-card{min-height:310px}.category-art{right:5%;opacity:.85}}
 </style>
-</head>
+<style id="nr-v2">
+.site-header{position:relative;background:#f8f8f3;color:#17231b;border-bottom:1px solid #dfe3d8}.site-header .brand,.site-header .main-nav a,.site-header .header-phone{color:#17231b}.site-header .btn{background:#263e2b;color:white;border:0}
+.hero{min-height:650px;padding:70px 0;background:#f8f8f3;color:#17231b;overflow:hidden}.hero:before{display:none}.hero-grid{align-items:center}.hero h1{font-size:clamp(3.3rem,6.3vw,6.4rem);line-height:.98;color:#17231b;letter-spacing:-.07em}.hero h1 em{color:#688b40;font-style:normal}.hero-copy>p{color:#536052;font-size:1.12rem;line-height:1.65;max-width:530px}.hero .eyebrow{color:#688b40}.hero .btn-outline{color:#253b2b;border:1px solid #b9c3ad}.hero-visual{background:radial-gradient(ellipse at 50% 70%,#dce7c9 0%,#edf0e3 48%,transparent 72%);border-radius:48% 48% 12px 12px;min-height:530px}.hero-visual .visual-orbit,.hero-visual .hero-glow{display:none}.hero-bottle-photo{filter:drop-shadow(18px 24px 20px #24382244)}.hero .floating-chip,.hero .visual-caption,.hero .visual-spec{color:#243822;background:#ffffffd9;border:1px solid #dce4d2}.hero .floating-chip b{color:#688b40}.hero .hero-meta{border-color:#dbe1d2;color:#253b2b}.hero-meta strong{color:#253b2b}.hero-meta span{color:#65705e}.scroll-cue{display:none}.trust-strip{background:#253b2b;color:#fff}.trust-label,.trust-item{color:#fff}
+.home-directions{background:#f8f8f3;padding:100px 0}.home-directions .section-heading{max-width:760px;margin-bottom:45px}.home-directions h2{font-size:clamp(2.4rem,4vw,4rem);line-height:1.05;color:#17231b}.home-directions .eyebrow{color:#688b40}.direction-list{display:grid;gap:12px}.direction-card{display:grid;grid-template-columns:70px minmax(0,1fr) 230px 50px;align-items:center;min-height:180px;padding:24px 32px;background:#fff;border:1px solid #dfe4d8;border-radius:20px;text-decoration:none;color:#17231b;transition:background .25s,transform .25s}.direction-card:hover{background:#edf3e3;transform:translateX(5px)}.direction-card .num{font-size:.85rem;color:#688b40}.direction-card h3{font-size:clamp(1.6rem,3vw,2.7rem);margin:0 0 8px;letter-spacing:-.04em}.direction-card p{margin:0;color:#62705f;line-height:1.5}.direction-card img{width:190px;height:135px;object-fit:contain;justify-self:center}.direction-card .go{font-size:1.6rem;color:#688b40;justify-self:end}
+.home-path{background:#253b2b;color:#fff;padding:90px 0}.home-path h2{color:#fff;font-size:clamp(2.4rem,4vw,4rem);max-width:750px;line-height:1.1}.path-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:45px}.path-step{border-top:1px solid #77915f;padding:22px 0}.path-step b{color:#b6d77b;font-size:1.4rem}.path-step h3{color:#fff}.path-step p{color:#c6d1c0}
+@media(max-width:850px){.hero{padding:45px 0}.hero-visual{min-height:430px}.direction-card{grid-template-columns:45px 1fr 130px 30px;padding:20px}.direction-card img{width:120px}.path-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.site-header .main-nav{background:#f8f8f3}.hero h1{font-size:clamp(2.7rem,11vw,4rem)}.hero-visual{min-height:350px}.home-directions,.home-path{padding:65px 0}.direction-card{grid-template-columns:32px 1fr 28px;min-height:150px;padding:18px}.direction-card img{display:none}.direction-card h3{font-size:1.45rem}.path-grid{grid-template-columns:1fr}}
+</style></head>
 <body>
 <header class="site-header">
   <div class="container header-inner">
@@ -50,8 +56,8 @@
     <div class="container hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">Производитель полимерных изделий · Городище</span>
-        <h1>ПЭТ-решения<br>для современного<br><em>производства.</em></h1>
-        <p>Производим ПЭТ-преформы и упаковку, работаем с переработанным полимерным сырьём. Помогаем предприятиям подобрать решения под конкретные задачи производства.</p>
+        <h1>Упаковка<br>начинается<br><em>с формы.</em></h1>
+        <p>ПЭТ-преформы, бутылки и переработанная флекса. От полимерного сырья до готового изделия — решения для вашего производства.</p>
         <div class="hero-buttons">
           <a class="btn" href="catalog.html">Смотреть продукцию <span>→</span></a>
           <a class="btn btn-outline" href="contacts.html#request">Обсудить заказ <span>↗</span></a>
@@ -94,7 +100,7 @@
     </div>
   </div>
 
-  <section class="tour-promo-section" id="virtual-tour-promo">
+  <section class="home-path"><div class="container"><span class="eyebrow">02 / Как мы работаем</span><h2>От запроса до готовой продукции.</h2><div class="path-grid"><div class="path-step"><b>01</b><h3>Обсуждаем задачу</h3><p>Уточняем параметры и назначение изделия.</p></div><div class="path-step"><b>02</b><h3>Подбираем решение</h3><p>Согласовываем материал и характеристики.</p></div><div class="path-step"><b>03</b><h3>Производство</h3><p>Согласовываем объём и сроки выполнения.</p></div><div class="path-step"><b>04</b><h3>Отгрузка</h3><p>Обсуждаем порядок передачи готовой продукции.</p></div></div><a class="btn" href="contacts.html#request">Обсудить заказ ↗</a></div></section><section class="tour-promo-section" id="virtual-tour-promo">
     <div class="container tour-promo-card reveal">
       <div class="tour-promo-copy">
         <span class="eyebrow">Интерактивная экскурсия</span>
@@ -111,35 +117,11 @@
     </div>
   </section>
 
-  <section class="section light-section" id="products">
-    <div class="container">
-      <div class="section-heading reveal">
-        <span class="eyebrow">Каталог продукции</span>
-        <h2>Три направления. Один производственный подход.</h2>
-        <p>ПЭТ-преформы, готовая упаковка и переработанная ПЭТ-флекса — решения для предприятий и оптовых партнёров.</p>
-      </div>
-      <div class="category-grid category-grid-three">
-        <a class="category-card reveal" href="catalog.html#preforms">
-          <span class="category-number">01 / ЗАГОТОВКИ</span><h3>ПЭТ-преформы</h3>
-          <p>Заготовки для последующего выдува бутылок и другой ПЭТ-упаковки.</p>
-          <div class="category-art"><img src="assets/pet-preform.svg" alt="Иллюстрация ПЭТ-преформы"></div><span class="card-arrow">Перейти в каталог ↗</span>
-        </a>
-        <a class="category-card reveal delay-1" href="catalog.html#bottles">
-          <span class="category-number">02 / УПАКОВКА</span><h3>ПЭТ-бутылки и тара</h3>
-          <p>Бутылки, банки, флаконы и пластиковая упаковка разных форматов.</p>
-          <div class="category-art"><img src="assets/pet-bottle.webp" alt="Иллюстрация прозрачной ПЭТ-бутылки"></div><span class="card-arrow">Перейти в каталог ↗</span>
-        </a>
-        <a class="category-card reveal delay-2" href="catalog.html#granules">
-          <span class="category-number">03 / ПЕРЕРАБОТКА</span><h3>Переработанная ПЭТ-флекса</h3>
-          <p>Вторичное полимерное сырьё для дальнейшего использования в производственных процессах.</p>
-          <div class="category-art"><img src="assets/pet-granules.svg" alt="Иллюстрация переработанного ПЭТ-сырья"></div><span class="card-arrow">Обсудить поставку ↗</span>
-        </a>
-      </div>
-      <div class="catalog-callout reveal"><div><strong>Нужна конкретная позиция?</strong><span>Отправьте параметры, чертёж или описание — поможем сформировать запрос.</span></div><a class="text-link" href="catalog.html">Весь каталог <span>→</span></a></div>
-    </div>
-  </section>
-
-  <section class="feature-band" id="production">
+  <section class="home-directions" id="products"><div class="container"><div class="section-heading reveal"><span class="eyebrow">01 / Продукция</span><h2>Выберите, что нужно вашему производству.</h2><p>Три направления — от заготовки до готовой упаковки и вторичного сырья.</p></div><div class="direction-list">
+<a class="direction-card reveal" href="catalog.html#preforms"><span class="num">01</span><div><h3>ПЭТ-преформы</h3><p>Заготовки для выдува бутылок и упаковки.</p></div><img src="assets/pet-preform.svg" alt="ПЭТ-преформа"><span class="go">↗</span></a>
+<a class="direction-card reveal" href="catalog.html#bottles"><span class="num">02</span><div><h3>Бутылки и тара</h3><p>Готовая ПЭТ-упаковка для разных задач.</p></div><img src="assets/pet-bottle.webp" alt="ПЭТ-бутылка"><span class="go">↗</span></a>
+<a class="direction-card reveal" href="catalog.html#granules"><span class="num">03</span><div><h3>ПЭТ-флекса</h3><p>Переработанное сырьё для дальнейшего производства.</p></div><img src="assets/pet-granules.svg" alt="Переработанная ПЭТ-флекса"><span class="go">↗</span></a></div></div></section>
+<section class="feature-band" id="production">
     <div class="container feature-layout">
       <div class="feature-panel reveal" aria-label="Схематичная иллюстрация промышленного оборудования">
         <div class="feature-machine"><i class="machine-light"></i><span class="machine-screen">ПРОИЗВОДСТВО<br><b>ПЭТ</b></span><span class="machine-column"></span><span class="machine-base"></span></div>
