@@ -118,7 +118,7 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
     activeRequestId = null;
   }
 
-  function openDetail(id) {
+  async function openDetail(id) {
     const request = requests.find(item => item.id === id);
     if (!request) return;
     activeRequestId = id;
@@ -150,6 +150,9 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
         <button type="button" class="detail-save" id="saveRequestChanges">Сохранить изменения в CRM</button>
         <div class="detail-links">${client.phone ? `<a href="tel:${safe(client.phone.replace(/[^+\d]/g, ''))}">Позвонить</a>` : ''}${client.email ? `<a href="mailto:${safe(client.email)}">Написать email</a>` : ''}</div>
       </div>`;
+    const historyResult = await supabase.rpc('get_staff_order_history',{p_order_id:id});
+    if(activeRequestId!==id) return;
+    if(!historyResult.error){ const block=document.createElement('div'); block.className='detail-block'; const heading=document.createElement('h3'); heading.textContent='История статусов'; block.append(heading); for(const entry of historyResult.data||[]){const p=document.createElement('p'); p.textContent=fmtDate(entry.created_at)+' — '+(STATUS[entry.status]?.label||entry.status); block.append(p)} $('#detailContent').append(block); }
     $('#requestDetail').classList.add('open');
     $('#requestDetail').setAttribute('aria-hidden', 'false');
     $('#detailBackdrop').hidden = false;
