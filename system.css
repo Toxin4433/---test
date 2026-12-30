@@ -213,3 +213,10 @@ main .tour-hero .btn-outline:hover{background:var(--on-dark);border-color:var(--
 .hero-figure .preform-3d.is-ready{opacity:1}
 .hero-figure.has-3d>img{visibility:hidden}
 .hero-figure figcaption{z-index:2}
+
+/* Единая точка входа для отслеживания заказа во всех публичных разделах. */
+.tracking-header-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid rgba(180,217,154,.5);border-radius:6px;color:var(--leaf);font-size:.84rem;font-weight:700;white-space:nowrap;transition:.2s}
+.tracking-header-link:hover,.tracking-header-link.is-current{background:var(--leaf);border-color:var(--leaf);color:var(--forest-950)}
+.main-nav .nav-tracking{display:none}
+@media(max-width:1239px){.main-nav.open .nav-tracking{display:flex}}
+@media(max-width:599px){.header-actions .tracking-header-link{display:none}}
