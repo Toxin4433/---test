@@ -56,7 +56,7 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
     const status = $('#statusFilter')?.value || 'all';
     const type = mode === 'samples' ? 'sample' : ($('#typeFilter')?.value || 'all');
     return requests.filter(request => {
-      if (status !== 'all' && request.status !== status) return false;
+      if (status === 'all' ? ['done','cancelled'].includes(request.status) : request.status !== status) return false;
       if (type !== 'all' && request.type !== type) return false;
       const haystack = [request.code, request.client?.name, request.client?.company, request.client?.phone, request.client?.email, request.client?.city, ...request.items.map(item => item.name)].join(' ').toLowerCase();
       return !q || haystack.includes(q);
@@ -96,8 +96,8 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
       archive.id = 'completedArchive';
       $('#requestTableBody').closest('table').insertAdjacentElement('afterend', archive);
     }
-    const completed = requests.filter(request => request.status === 'done').sort((a,b) => new Date(b.date)-new Date(a.date));
-    archive.innerHTML = `<summary>История выполненных заказов (${completed.length})</summary>` + completed.map(request => `<p><button type="button" class="row-open" data-open-request="${safe(request.id)}">${safe(request.code)} — ${safe(request.client.company || request.client.name || 'Клиент')} · ${fmtDate(request.date)}</button></p>`).join('');
+    const completed = requests.filter(request => ['done','cancelled'].includes(request.status)).sort((a,b) => new Date(b.date)-new Date(a.date));
+    archive.innerHTML = `<summary>Архив завершённых и отменённых заказов (${completed.length})</summary>` + completed.map(request => `<p><button type="button" class="row-open" data-open-request="${safe(request.id)}">${safe(request.code)} — ${safe(request.client.company || request.client.name || 'Клиент')} · ${fmtDate(request.date)}</button></p>`).join('');
   }
 
   function renderSamples() {
@@ -152,7 +152,7 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
       </div>`;
     const historyResult = await supabase.rpc('get_staff_order_history',{p_order_id:id});
     if(activeRequestId!==id) return;
-    if(!historyResult.error){ const block=document.createElement('div'); block.className='detail-block'; const heading=document.createElement('h3'); heading.textContent='История статусов'; block.append(heading); for(const entry of historyResult.data||[]){const p=document.createElement('p'); p.textContent=fmtDate(entry.created_at)+' — '+(STATUS[entry.status]?.label||entry.status); block.append(p)} $('#detailContent').append(block); }
+    if(!historyResult.error){ const block=document.createElement('div'); block.className='detail-block'; const heading=document.createElement('h3'); heading.textContent='История статусов'; block.append(heading); for(const entry of historyResult.data||[]){const p=document.createElement('p'); p.textContent=fmtDateTime(entry.created_at)+' — '+(STATUS[entry.status]?.label||entry.status); block.append(p)} $('#detailContent').append(block); }
     $('#requestDetail').classList.add('open');
     $('#requestDetail').setAttribute('aria-hidden', 'false');
     $('#detailBackdrop').hidden = false;
