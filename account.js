@@ -41,13 +41,15 @@ function renderOrders(orders) {
     target.innerHTML = '<div class="crm-empty">Пока нет заявок, привязанных к вашему аккаунту.<br>Новый запрос можно оформить в Центре заказов после входа.</div>';
     return;
   }
-  const active = orders.filter(order => order.status !== 'done');
-  const completed = orders.filter(order => order.status === 'done');
+  const active = orders.filter(order => !['done','cancelled'].includes(order.status));
+  const completed = orders.filter(order => ['done','cancelled'].includes(order.status));
   const cards = list => list.map(order => {
     const items = Array.isArray(order.items) ? order.items : [];
     const itemsMarkup = items.map(item => `<li>${escapeHtml(item.name || 'Позиция')} — ${escapeHtml(item.quantity || 1)} ${escapeHtml(item.unit || 'шт.')}</li>`).join('');
     return `<article class="customer-order-card">
       <div class="customer-order-top"><strong>${escapeHtml(order.order_number)}</strong><span class="crm-status-pill">${escapeHtml(formatOrderStatus(order.status))}</span></div>
+      ${order.tracking_code ? `<p>Номер отслеживания: <b>${escapeHtml(order.tracking_code)}</b></p>` : ''}
+      ${order.history ? `<details><summary>История статусов</summary>${order.history.map(h=>`<p>${escapeHtml(dateLabel(h.created_at))} — ${escapeHtml(formatOrderStatus(h.status))}</p>`).join('')}</details>` : ''}
       <p>${escapeHtml(typeLabel(order.type))} · ${escapeHtml(dateLabel(order.created_at))}</p>
       <ul class="customer-order-items">${itemsMarkup || '<li>Состав заявки не указан</li>'}</ul>
       ${order.comment ? `<p><b>Ваш комментарий:</b> ${escapeHtml(order.comment)}</p>` : ''}
@@ -73,6 +75,10 @@ async function loadDashboard() {
   $('#customerEmail').textContent = context.profile.email || context.user.email || '';
   $('#customerOrders').innerHTML = '<div class="crm-loading">Загружаем ваши заявки…</div>';
   const { data, error } = await supabase.rpc('get_my_orders');
+  const tracking = await supabase.rpc('get_my_order_tracking');
+  if(tracking.error) throw tracking.error;
+  const byId = new Map((tracking.data || []).map(x=>[x.id,x]));
+  for(const order of data||[]) Object.assign(order,byId.get(order.id)||{});
   if (error) throw error;
   renderOrders(data || []);
   showMessage('');
