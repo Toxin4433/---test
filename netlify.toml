@@ -14,3 +14,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Направление напитков временно скрыто. Чтобы вернуть страницу, удалите этот блок.
+[[redirects]]
+  from = "/kvass.html"
+  to = "/catalog.html"
+  status = 302
+  force = true

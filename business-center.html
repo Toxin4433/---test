@@ -5,20 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Центр заказов ООО «Новая Реальность»: соберите список продукции, запросите образцы и подготовьте техническое задание.">
   <title>Центр заказов — Новая Реальность</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/svg+xml" href="assets/brand-emblem.svg">
+
+  <link rel="preload" href="assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css?v=ds1">
+  <link rel="stylesheet" href="styles.css?v=ds1">
+  <link rel="stylesheet" href="system.css?v=ds1">
+  <meta name="theme-color" content="#122219">
 </head>
 <body>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="Новая Реальность — главная"><span class="brand-mark"><img class="brand-emblem" src="assets/brand-emblem.svg" alt="" width="48" height="48"></span><span>НОВАЯ РЕАЛЬНОСТЬ<small>ПОЛИМЕРНЫЕ РЕШЕНИЯ ДЛЯ БИЗНЕСА</small></span></a>
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Новая Реальность — главная"><img src="assets/brand-emblem.svg" alt="" width="40" height="40"><span>Новая Реальность</span></a>
     <nav class="main-nav" aria-label="Основная навигация">
-      <a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="configurator.html">Конструктор</a><a href="tour.html">Экскурсия</a><a href="index.html#thermoplast">Технология</a><a href="kvass.html">Русский Квас</a><a class="active business-center-nav" data-business-cart-link href="business-center.html"><span>Центр заказов</span><b data-business-cart-count hidden>0</b></a><a href="contacts.html">Контакты</a>
-    <a class="client-account-nav" href="account.html">Личный кабинет</a><a class="employee-portal-nav" href="manager.html"><span aria-hidden="true">◈</span> Для сотрудников <b aria-hidden="true">↗</b></a></nav>
-    <div class="header-actions"><a class="employee-shortcut" href="manager.html" aria-label="Вход для сотрудников">Для сотрудников <span aria-hidden="true">↗</span></a><a class="header-phone" href="tel:+79921476101">+7 (992) 147-61-01</a><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button></div>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="configurator.html">Конструктор</a>
+      <a href="tour.html">Экскурсия</a>
+      <a href="index.html#thermoplast">Технология</a>
+      <a href="index.html#production">Производство</a>
+      <a class="business-center-nav active" data-business-cart-link href="business-center.html"><span>Центр заказов</span><b data-business-cart-count hidden>0</b></a>
+      <a href="contacts.html">Контакты</a>
+      <a href="account.html">Личный кабинет</a>
+      <a class="nav-staff" href="manager.html">Для сотрудников</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-staff" href="manager.html" aria-label="Вход для сотрудников" title="Вход для сотрудников"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></a>
+      <a class="btn" href="index.html#request">Оставить заявку</a>
+      <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
   </div>
 </header>
 <main data-business-center>
@@ -81,9 +96,17 @@
 
   <section class="business-next-section"><div class="container business-next-grid"><div><span class="eyebrow">Продолжить работу</span><h2>Нужна помощь с выбором?</h2><p>Откройте каталог, изучите виртуальную экскурсию или задайте вопрос ИИ-консультанту.</p></div><div class="business-next-links"><a href="catalog.html">Каталог продукции <b>↗</b></a><a href="tour.html">Виртуальная экскурсия <b>↗</b></a><a href="configurator.html">3D-конструктор упаковки <b>↗</b></a><a href="contacts.html">Контакты компании <b>↗</b></a></div></div></section>
 </main>
-<footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-about"><a class="brand" href="index.html"><span class="brand-mark"><img class="brand-emblem" src="assets/brand-emblem.svg" alt="" width="48" height="48"></span><span>НОВАЯ РЕАЛЬНОСТЬ<small>ПОЛИМЕРНЫЕ РЕШЕНИЯ ДЛЯ БИЗНЕСА</small></span></a><p>ПЭТ-преформы, полимерная упаковка, гранулы и «Русский Квас».</p></div><div class="footer-col"><h4>Навигация</h4><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="configurator.html">Конструктор</a><a href="tour.html">Экскурсия</a></div><div class="footer-col"><h4>Заказы</h4><a href="#request">Сформировать запрос</a><a href="contacts.html">Контакты</a></div><div class="footer-col"><h4>Связаться</h4><a href="tel:+79921476101">+7 (992) 147-61-01</a><p>Пн–Пт · 08:00–17:00</p></div></div><div class="footer-bottom"><span>© <span data-current-year>2026</span> ООО «Новая Реальность»</span><span>Заказы тестовой версии сохраняются в отдельной CRM-базе.</span></div></div></footer>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-col"><a class="brand" href="index.html" aria-label="Новая Реальность — главная"><img src="assets/brand-emblem.svg" alt="" width="40" height="40"><span>Новая Реальность</span></a><p>ПЭТ-преформы, бутылки, флаконы и тара. Переработка ПЭТ и производство флексы.</p></div>
+    <div class="footer-col"><h4>Продукция</h4><a href="catalog.html">Каталог</a><a href="configurator.html">Конструктор упаковки</a><a href="tour.html">Виртуальная экскурсия</a></div>
+    <div class="footer-col"><h4>Клиентам</h4><a href="business-center.html">Центр заказов</a><a href="account.html">Личный кабинет</a><a href="contacts.html">Контакты и реквизиты</a><a href="manager.html">Для сотрудников</a></div>
+    <div class="footer-col"><h4>Связаться</h4><a href="tel:+79921476101">+7 (992) 147-61-01</a><p>р. п. Городище, ул. Фрунзе, 1</p><p>Пн–Пт, 08:00–17:00</p></div>
+  </div>
+  <div class="footer-bottom"><span>© <span data-current-year>2026</span> ООО «Новая Реальность»</span><span>ОГРН 1233400010612, ИНН 3455057207</span></div>
+</div></footer>
 <button class="chat-launch" aria-label="Открыть ИИ-консультанта" aria-expanded="false">✦</button>
-<aside class="chat-panel" aria-label="ИИ-консультант" aria-hidden="true"><div class="chat-head"><div class="chat-head-title"><strong>ИИ-консультант</strong><span><i></i><b data-chat-status>Проверяем подключение…</b></span></div><button class="chat-close" aria-label="Закрыть чат">×</button></div><div class="chat-messages" data-chat-log aria-live="polite"><div class="chat-message bot-message">Здравствуйте! 👋 Я консультант компании «Новая Реальность». Чем могу помочь?</div></div><div class="chat-quick-answers"><button type="button" data-chat-question="Помогите подобрать упаковку под мою задачу.">Подобрать упаковку</button><button type="button" data-chat-question="Как запросить образец продукции?">Запрос образца</button><button type="button" data-chat-question="Как оформить оптовый запрос?">Оформить запрос</button></div><form class="chat-input-form" data-chat-form><input type="text" data-chat-input maxlength="1000" placeholder="Напишите ваш вопрос…" aria-label="Ваш вопрос" required><button type="submit" aria-label="Отправить сообщение">➤</button></form><p class="chat-disclaimer">ИИ-консультант отвечает по информации о компании. Цены, наличие, сроки и технические параметры подтвердит менеджер.</p></aside>
+<aside class="chat-panel" aria-label="ИИ-консультант" aria-hidden="true"><div class="chat-head"><div class="chat-head-title"><strong>ИИ-консультант</strong><span><i></i><b data-chat-status>Проверяем подключение…</b></span></div><button class="chat-close" aria-label="Закрыть чат">×</button></div><div class="chat-messages" data-chat-log aria-live="polite"><div class="chat-message bot-message">Здравствуйте! Я консультант компании «Новая Реальность». Помогу с вопросами о преформах, таре и ПЭТ-флексе.</div></div><div class="chat-quick-answers"><button type="button" data-chat-question="Помогите подобрать упаковку под мою задачу.">Подобрать упаковку</button><button type="button" data-chat-question="Как запросить образец продукции?">Запрос образца</button><button type="button" data-chat-question="Как оформить оптовый запрос?">Оформить запрос</button></div><form class="chat-input-form" data-chat-form><input type="text" data-chat-input maxlength="1000" placeholder="Напишите ваш вопрос…" aria-label="Ваш вопрос" required><button type="submit" aria-label="Отправить сообщение">➤</button></form><p class="chat-disclaimer">ИИ-консультант отвечает по информации о компании. Цены, наличие, сроки и технические параметры подтвердит менеджер.</p></aside>
 <script src="main.js"></script>
 <script type="module" src="business-center.js"></script>
 </body>
