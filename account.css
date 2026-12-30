@@ -50,3 +50,22 @@
 .account-help a{white-space:normal}
 .account-auth-card,.customer-dashboard{border-radius:var(--radius-m)}
 }
+.customer-order-card{background:linear-gradient(145deg,#fff,#fbfdfb);border-color:#dce7df;box-shadow:0 8px 22px rgba(18,34,25,.035)}
+.customer-order-top strong{font-family:var(--font-head);font-size:.95rem;letter-spacing:.02em}
+.customer-tracking-code{margin:8px 0!important;padding:9px 11px;border:1px solid #e1eadf;border-radius:6px;background:#f4f8f2;color:#647769!important;font-size:.77rem!important;overflow-wrap:anywhere}
+.customer-tracking-code b{color:#2b6e4c}
+.customer-track-link{display:inline-flex;align-items:center;gap:12px;margin-top:12px;padding:10px 13px;border-radius:6px;background:#eaf2e9;color:#20563b;font-size:.78rem;font-weight:800}
+.customer-track-link:hover{background:#dfeadd}
+.customer-history,.customer-archive{margin-top:13px;padding:12px 14px;border:1px solid #e4ebe5;border-radius:7px;background:#f7faf7}
+.customer-history summary,.customer-archive summary{cursor:pointer;color:#395b45;font-size:.8rem;font-weight:800}
+.customer-order-timeline{position:relative;display:grid;gap:0;list-style:none;padding:14px 0 0;margin:0}
+.customer-order-timeline li{position:relative;display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;padding:0 0 15px}
+.customer-order-timeline li:last-child{padding-bottom:0}
+.customer-order-timeline li:not(:last-child):before{content:"";position:absolute;left:5px;top:11px;bottom:-1px;width:1px;background:#d3e2d5}
+.customer-timeline-dot{position:relative;z-index:1;width:11px;height:11px;border:2px solid #83a98b;border-radius:50%;background:#fff;margin-top:2px}
+.customer-order-timeline li.is-current .customer-timeline-dot{border-color:#2b6e4c;background:#b4d99a}
+.customer-order-timeline li>div{display:grid;gap:3px}
+.customer-order-timeline b{color:#2a4934;font-size:.8rem}
+.customer-order-timeline time{color:#819187;font-size:.72rem}
+.customer-archive{margin-top:23px;padding:16px}
+.customer-archive>.customer-order-card{margin-top:13px}
