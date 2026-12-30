@@ -1,0 +1,24 @@
+/* Homepage editorial hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 45%,#294b39 0%,#172b21 38%,#101b16 76%);border-bottom:1px solid #ffffff0d}
+.hero-grid{min-height:640px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(20px,5vw,80px);padding-top:72px;padding-bottom:72px}
+.hero-copy{position:relative;z-index:2;max-width:680px}
+.hero-copy:before{content:"НОВАЯ РЕАЛЬНОСТЬ  /  ПРОИЗВОДСТВО ПЭТ";display:block;color:#9acb9f;font-size:.72rem;letter-spacing:.18em;margin-bottom:24px}
+.hero-copy h1{font-size:clamp(3rem,6.2vw,6.2rem);line-height:.96;letter-spacing:-.055em;font-weight:650;margin:0 0 28px}
+.hero-copy p{max-width:540px;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.65;color:#b5c8bb;margin:0 0 34px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.hero-buttons .btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.hero-buttons .btn:hover{transform:translateY(-3px)}
+.hero-figure{position:relative;isolation:isolate;min-width:0;height:500px;margin:0;display:grid;place-items:center}
+.hero-figure:before{content:"";position:absolute;inset:8% 0;background:radial-gradient(ellipse,#70b98b35,transparent 65%);filter:blur(35px);z-index:-1}
+.hero-figure img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 25px 35px #0007)}
+.hero-figure figcaption{position:absolute;right:5%;bottom:2%;color:#9ab6a3;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.preform-3d{position:absolute;inset:0;display:none}
+.preform-3d.is-ready{display:block}
+.hero-figure.has-3d>img{visibility:hidden}
+.preform-3d canvas{width:100%;height:100%;display:block}
+.hero-copy{animation:hero-enter .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-figure{animation:hero-enter 1s .12s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hero-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;min-height:auto;padding-top:54px;padding-bottom:40px}.hero-figure{height:420px;grid-row:2}.hero-copy h1{font-size:clamp(2.8rem,9vw,5rem)}}
+@media(max-width:520px){.hero-grid{padding-top:40px}.hero-copy:before{font-size:.62rem}.hero-copy h1{font-size:2.7rem}.hero-buttons .btn{width:100%}.hero-figure{height:330px}.hero-figure figcaption{right:0}}
+@media(prefers-reduced-motion:reduce){.hero-copy,.hero-figure{animation:none}.hero-buttons .btn{transition:none}}
