@@ -1,0 +1,269 @@
+/* Homepage editorial hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 45%,#294b39 0%,#172b21 38%,#101b16 76%);border-bottom:1px solid #ffffff0d}
+.hero-grid{min-height:640px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(20px,5vw,80px);padding-top:72px;padding-bottom:72px}
+.hero-copy{position:relative;z-index:2;max-width:680px}
+.hero-copy:before{content:"НОВАЯ РЕАЛЬНОСТЬ  /  ПРОИЗВОДСТВО ПЭТ";display:block;color:#9acb9f;font-size:.72rem;letter-spacing:.18em;margin-bottom:24px}
+.hero-copy h1{font-size:clamp(3rem,6.2vw,6.2rem);line-height:.96;letter-spacing:-.055em;font-weight:650;margin:0 0 28px}
+.hero-copy p{max-width:540px;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.65;color:#b5c8bb;margin:0 0 34px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.hero-buttons .btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.hero-buttons .btn:hover{transform:translateY(-3px)}
+.hero-figure{position:relative;isolation:isolate;min-width:0;height:500px;margin:0;display:grid;place-items:center}
+.hero-figure:before{content:"";position:absolute;inset:8% 0;background:radial-gradient(ellipse,#70b98b35,transparent 65%);filter:blur(35px);z-index:-1}
+.hero-figure img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 25px 35px #0007)}
+.hero-figure figcaption{position:absolute;right:5%;bottom:2%;color:#9ab6a3;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.preform-3d{position:absolute;inset:0;display:none}
+.preform-3d.is-ready{display:block}
+.hero-figure.has-3d>img{visibility:hidden}
+.preform-3d canvas{width:100%;height:100%;display:block}
+.hero-copy{animation:hero-enter .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-figure{animation:hero-enter 1s .12s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hero-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;min-height:auto;padding-top:54px;padding-bottom:40px}.hero-figure{height:420px;grid-row:2}.hero-copy h1{font-size:clamp(2.8rem,9vw,5rem)}}
+@media(max-width:520px){.hero-grid{padding-top:40px}.hero-copy:before{font-size:.62rem}.hero-copy h1{font-size:2.7rem}.hero-buttons .btn{width:100%}.hero-figure{height:330px}.hero-figure figcaption{right:0}}
+@media(prefers-reduced-motion:reduce){.hero-copy,.hero-figure{animation:none}.hero-buttons .btn{transition:none}}
+
+/* Keep the static artwork visible until a verified 3D renderer is available. */
+.hero-figure.has-3d>img{visibility:visible!important;opacity:1!important;display:block!important}
+.hero-figure .preform-3d{display:none!important}
+.hero-copy,.hero-figure{opacity:1!important;animation:none!important;transform:none!important}
+
+/* Studio photograph spans the entire first screen. */
+.hero .hero-grid{position:relative;display:grid;grid-template-columns:1fr;min-height:640px;isolation:isolate}
+.hero .hero-copy{grid-area:1/1;max-width:54%;position:relative;z-index:2}
+.hero .hero-figure{grid-area:1/1;position:absolute;inset:0;height:100%;width:100%;z-index:0;overflow:hidden;border:0;border-radius:0;background:#101b16}
+.hero .hero-figure img{display:block;width:100%;height:100%;padding:0;object-fit:cover;object-position:center;filter:none}
+.hero .hero-figure:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,24,17,.94) 0%,rgba(10,24,17,.78) 28%,rgba(10,24,17,.18) 58%,transparent 80%);pointer-events:none}
+.hero .hero-figure figcaption{z-index:2;background:transparent;color:#b9d1c0}
+.hero .hero-copy h1{max-width:650px;text-wrap:balance}
+@media(max-width:850px){.hero .hero-grid{min-height:720px;padding-top:48px;padding-bottom:48px}.hero .hero-copy{max-width:100%;align-self:start}.hero .hero-figure{grid-row:1;inset:0;height:100%}.hero .hero-figure img{object-position:68% bottom}.hero .hero-figure:after{background:linear-gradient(180deg,rgba(10,24,17,.95) 0%,rgba(10,24,17,.85) 32%,rgba(10,24,17,.15) 70%,transparent 100%)}}
+@media(max-width:520px){.hero .hero-grid{min-height:760px}.hero .hero-copy h1{font-size:clamp(2.6rem,10vw,3.8rem)}.hero .hero-figure img{object-position:68% bottom}.hero .hero-figure figcaption{bottom:16px;right:16px}}
+
+
+/* Full-bleed photographic hero: the preforms are the background, copy sits on top. */
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:min(760px,calc(100svh - 76px));
+  display:flex;
+  align-items:stretch;
+  padding:0;
+  color:#f3f7f3;
+  background:#101d16;
+  border-bottom:1px solid rgba(204,230,211,.13);
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-image:url("assets/preforms-studio.svg?v=hero2");
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center 54%;
+  transform:scale(1.015);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(9,22,15,.94) 0%,rgba(9,22,15,.82) 27%,rgba(9,22,15,.46) 49%,rgba(9,22,15,.12) 76%,rgba(9,22,15,.08) 100%),
+    linear-gradient(0deg,rgba(8,19,13,.44) 0%,transparent 35%,rgba(8,19,13,.12) 100%);
+}
+.hero .hero-grid{
+  width:min(100% - 48px,1240px);
+  min-height:min(760px,calc(100svh - 76px));
+  margin-inline:auto;
+  padding:clamp(64px,9vh,112px) 0;
+  display:flex;
+  align-items:center;
+  gap:0;
+}
+.hero .hero-copy{
+  width:min(100%,660px);
+  max-width:660px;
+  position:relative;
+  z-index:1;
+  animation:hero-copy-in .85s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero .hero-copy:before{
+  display:block;
+  content:"НОВАЯ РЕАЛЬНОСТЬ  /  ПРОИЗВОДСТВО ПЭТ";
+  color:#a9d2b3;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.19em;
+  margin-bottom:25px;
+}
+.hero .hero-copy h1{
+  color:#f5f8f5;
+  max-width:650px;
+  font-size:clamp(3.2rem,6.1vw,6.1rem);
+  line-height:.97;
+  letter-spacing:-.055em;
+  margin:0 0 25px;
+  text-wrap:balance;
+  text-shadow:0 3px 28px rgba(0,0,0,.2);
+}
+.hero .hero-copy>p{
+  max-width:545px;
+  color:rgba(235,244,237,.82);
+  font-size:clamp(1rem,1.35vw,1.16rem);
+  line-height:1.72;
+  margin:0 0 34px;
+  text-shadow:0 2px 18px rgba(0,0,0,.28);
+}
+.hero .hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.hero .hero-buttons .btn{
+  min-height:52px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding-inline:23px;
+  transition:transform .24s ease,background .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+.hero .hero-buttons .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.hero .hero-buttons .btn-outline{
+  color:#f2f7f3;
+  background:rgba(17,38,26,.28);
+  border-color:rgba(230,246,234,.42);
+  backdrop-filter:blur(8px);
+}
+.hero .hero-figure{display:none!important}
+@keyframes hero-copy-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+  .hero,.hero .hero-grid{min-height:760px}
+  .hero:before{background-position:62% center}
+  .hero:after{
+    background:
+      linear-gradient(180deg,rgba(9,22,15,.91) 0%,rgba(9,22,15,.75) 33%,rgba(9,22,15,.24) 65%,rgba(9,22,15,.18) 100%),
+      linear-gradient(90deg,rgba(9,22,15,.25),transparent 90%);
+  }
+  .hero .hero-grid{width:min(100% - 40px,680px);align-items:flex-start;padding:64px 0 44px}
+  .hero .hero-copy{width:100%;max-width:620px}
+  .hero .hero-copy h1{font-size:clamp(3rem,9vw,5rem)}
+}
+@media(max-width:520px){
+  .hero,.hero .hero-grid{min-height:790px}
+  .hero .hero-grid{width:calc(100% - 36px);padding-top:48px}
+  .hero .hero-copy:before{font-size:.61rem;letter-spacing:.13em}
+  .hero .hero-copy h1{font-size:clamp(2.65rem,11vw,3.8rem)}
+  .hero .hero-buttons .btn{width:100%}
+  .hero:before{background-position:64% center}
+}
+@media(prefers-reduced-motion:reduce){.hero .hero-copy{animation:none}.hero .hero-buttons .btn{transition:none}}
+
+
+/* Final homepage composition: one continuous photographic backdrop, copy overlaid. */
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:min(760px,calc(100svh - 76px));
+  display:flex;
+  align-items:stretch;
+  padding:0;
+  color:#f3f7f3;
+  background-color:#0d1b13;
+  background-image:
+    linear-gradient(90deg,rgba(8,21,14,.82) 0%,rgba(8,21,14,.70) 24%,rgba(8,21,14,.36) 46%,rgba(8,21,14,.08) 72%,rgba(8,21,14,.04) 100%),
+    linear-gradient(0deg,rgba(7,18,12,.32) 0%,transparent 42%,rgba(7,18,12,.12) 100%),
+    url("assets/preforms-background.webp?v=hero-final-640");
+  background-repeat:no-repeat;
+  background-size:cover,cover,cover;
+  background-position:center,center,center 53%;
+  border-bottom:1px solid rgba(204,230,211,.13);
+}
+.hero:before,.hero:after{content:none!important;display:none!important}
+.hero .hero-grid{
+  position:relative;
+  z-index:1;
+  width:min(calc(100% - 48px),1240px);
+  min-height:min(760px,calc(100svh - 76px));
+  margin-inline:auto;
+  padding:clamp(64px,9vh,112px) 0;
+  display:flex;
+  align-items:center;
+  gap:0;
+}
+.hero .hero-copy{
+  width:min(100%,660px);
+  max-width:660px;
+  position:relative;
+  z-index:2;
+  animation:hero-copy-in .85s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero .hero-copy:before{
+  display:block;
+  content:"НОВАЯ РЕАЛЬНОСТЬ  /  ПРОИЗВОДСТВО ПЭТ";
+  color:#b0d7b8;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.19em;
+  margin-bottom:25px;
+}
+.hero .hero-copy h1{
+  color:#f5f8f5;
+  max-width:650px;
+  font-size:clamp(3.2rem,6.1vw,6.1rem);
+  line-height:.97;
+  letter-spacing:-.055em;
+  margin:0 0 25px;
+  text-wrap:balance;
+  text-shadow:0 3px 28px rgba(0,0,0,.26);
+}
+.hero .hero-copy>p{
+  max-width:545px;
+  color:rgba(239,246,240,.9);
+  font-size:clamp(1rem,1.35vw,1.16rem);
+  line-height:1.72;
+  margin:0 0 34px;
+  text-shadow:0 2px 18px rgba(0,0,0,.38);
+}
+.hero .hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.hero .hero-buttons .btn{
+  min-height:52px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding-inline:23px;
+  transition:transform .24s ease,background .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+.hero .hero-buttons .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.hero .hero-buttons .btn-outline{
+  color:#f2f7f3;
+  background:rgba(17,38,26,.28);
+  border-color:rgba(230,246,234,.5);
+  backdrop-filter:blur(8px);
+}
+@media(max-width:850px){
+  .hero,.hero .hero-grid{min-height:760px}
+  .hero{
+    background-image:
+      linear-gradient(180deg,rgba(8,21,14,.92) 0%,rgba(8,21,14,.72) 33%,rgba(8,21,14,.2) 70%,rgba(8,21,14,.18) 100%),
+      linear-gradient(90deg,rgba(8,21,14,.28),transparent 90%),
+      url("assets/preforms-background.webp?v=hero-final-640");
+    background-position:center,center,68% center;
+  }
+  .hero .hero-grid{width:min(calc(100% - 40px),680px);align-items:flex-start;padding:64px 0 44px}
+  .hero .hero-copy{width:100%;max-width:620px}
+  .hero .hero-copy h1{font-size:clamp(3rem,9vw,5rem)}
+}
+@media(max-width:520px){
+  .hero,.hero .hero-grid{min-height:790px}
+  .hero .hero-grid{width:calc(100% - 36px);padding-top:48px}
+  .hero .hero-copy:before{font-size:.61rem;letter-spacing:.13em}
+  .hero .hero-copy h1{font-size:clamp(2.65rem,11vw,3.8rem)}
+  .hero .hero-buttons .btn{width:100%}
+  .hero{
+    background-image:
+      linear-gradient(180deg,rgba(8,21,14,.94) 0%,rgba(8,21,14,.82) 30%,rgba(8,21,14,.38) 57%,rgba(8,21,14,.2) 100%),
+      url("assets/preforms-background.webp?v=hero-final-640");
+    background-size:cover,auto 100%;
+    background-position:center,68% center;
+  }
+}
+@media(prefers-reduced-motion:reduce){.hero .hero-copy{animation:none}.hero .hero-buttons .btn{transition:none}}
