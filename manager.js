@@ -152,7 +152,36 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
       </div>`;
     const historyResult = await supabase.rpc('get_staff_order_history',{p_order_id:id});
     if(activeRequestId!==id) return;
-    if(!historyResult.error){ const block=document.createElement('div'); block.className='detail-block'; const heading=document.createElement('h3'); heading.textContent='История статусов'; block.append(heading); for(const entry of historyResult.data||[]){const p=document.createElement('p'); p.textContent=fmtDateTime(entry.created_at)+' — '+(STATUS[entry.status]?.label||entry.status); block.append(p)} $('#detailContent').append(block); }
+    if(!historyResult.error){
+      const block=document.createElement('div');
+      block.className='detail-block';
+      const heading=document.createElement('h3');
+      heading.textContent='ИСТОРИЯ ИЗМЕНЕНИЙ СТАТУСА';
+      block.append(heading);
+      const timeline=document.createElement('ol');
+      timeline.className='staff-order-timeline';
+      (historyResult.data||[]).forEach((entry,index)=>{
+        const item=document.createElement('li');
+        if(index===(historyResult.data||[]).length-1) item.classList.add('is-current');
+        const dot=document.createElement('span');
+        dot.className='staff-order-timeline-dot';
+        const copy=document.createElement('div');
+        copy.className='staff-order-timeline-copy';
+        const status=document.createElement('b');
+        status.textContent=STATUS[entry.status]?.label||entry.status||'Статус изменён';
+        const date=document.createElement('time');
+        date.textContent=fmtDateTime(entry.created_at);
+        copy.append(status,date);
+        item.append(dot,copy);
+        timeline.append(item);
+      });
+      if(!timeline.children.length){
+        const empty=document.createElement('p');
+        empty.textContent='История изменений пока не сформирована.';
+        block.append(empty);
+      }else block.append(timeline);
+      $('#detailContent').append(block);
+    }
     $('#requestDetail').classList.add('open');
     $('#requestDetail').setAttribute('aria-hidden', 'false');
     $('#detailBackdrop').hidden = false;
