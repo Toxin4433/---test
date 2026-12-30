@@ -127,6 +127,7 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
         <div class="detail-pair"><span>Email</span><b>${safe(client.email || 'Не указан')}</b></div>
         <div class="detail-pair"><span>Город</span><b>${safe(client.city || 'Не указан')}</b></div>
         <div class="detail-pair"><span>ИНН</span><b>${safe(client.inn || 'Не указан')}</b></div>
+        <button type="button" class="detail-save" id="saveRequestClient">Добавить в клиентскую базу</button>
       </div>
       <div class="detail-block"><h3>СОСТАВ ЗАПРОСА</h3><div class="detail-items">${itemsMarkup}</div></div>
       <div class="detail-block"><h3>КОММЕНТАРИЙ КЛИЕНТА</h3><p style="font-size:10px;line-height:1.7;color:#607780;white-space:pre-wrap">${safe(request.comment || 'Не указан')}</p></div>
@@ -214,6 +215,67 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
       toast('Клиент сохранён.');
     } catch(error) {toast(error.message||'Не удалось сохранить клиента.');}
     finally {button.disabled=false;}
+  }
+
+  async function saveRequestClient() {
+    const request = requests.find(item => item.id === activeRequestId);
+    if (!request) return;
+
+    const source = request.client || {};
+    const values = {
+      company_name: String(source.company || source.name || `Клиент из заявки ${request.code}`).trim().slice(0, 200),
+      contact_name: String(source.name || '').trim().slice(0, 150),
+      phone: String(source.phone || '').trim().slice(0, 40),
+      email: String(source.email || '').trim().slice(0, 160),
+      inn: String(source.inn || '').trim().slice(0, 20),
+      address: String(source.city || '').trim().slice(0, 300),
+      product_interest: request.items.map(item => item.name).filter(Boolean).join(', ').slice(0, 300),
+      comment: [`Создано из заявки ${request.code}.`, String(request.comment || '').trim()].filter(Boolean).join('\n').slice(0, 2000)
+    };
+
+    const button = $('#saveRequestClient');
+    if (!values.company_name) {
+      toast('В заявке нет данных для создания карточки клиента.');
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'Проверяем клиентскую базу…';
+
+    const digits = value => String(value || '').replace(/\\D/g, '');
+    const normalize = value => String(value || '').trim().toLocaleLowerCase('ru').replace(/[Ё]/g, 'Е').replace(/[^\\p{L}\\p{N}]+/gu, ' ');
+
+    try {
+      await loadClients();
+      const email = values.email.toLocaleLowerCase('ru');
+      const phone = digits(values.phone);
+      const inn = digits(values.inn);
+      const company = normalize(values.company_name);
+      const duplicate = clients.find(existing => {
+        const existingInn = digits(existing.inn);
+        const existingEmail = String(existing.email || '').trim().toLocaleLowerCase('ru');
+        const existingPhone = digits(existing.phone);
+        if (inn && existingInn && inn === existingInn) return true;
+        if (email && existingEmail && email === existingEmail) return true;
+        if (phone.length >= 10 && existingPhone.length >= 10 && phone === existingPhone) return true;
+        return !inn && !email && phone.length < 10 && company && normalize(existing.company_name) === company;
+      });
+
+      if (duplicate) {
+        button.textContent = 'Уже в клиентской базе';
+        toast(`Клиент уже есть в базе: ${duplicate.company_name || duplicate.contact_name || 'найдена существующая карточка'}.`);
+        return;
+      }
+
+      const { error } = await supabase.from('clients').insert(values);
+      if (error) throw error;
+      await loadClients();
+      button.textContent = 'Добавлено в клиентскую базу';
+      toast('Клиент добавлен в справочник CRM.');
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = 'Добавить в клиентскую базу';
+      toast(error.message || 'Не удалось добавить клиента.');
+    }
   }
 
   async function loadEmployees() {
@@ -378,6 +440,7 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
     const toggle = event.target.closest('[data-toggle-employee]');
     if (toggle) { await toggleEmployee(toggle.dataset.toggleEmployee, toggle.dataset.nextActive === 'true'); return; }
     if (event.target.id === 'detailBackdrop' || event.target.id === 'detailClose') { closeDetail(); return; }
+    if (event.target.id === 'saveRequestClient') { await saveRequestClient(); return; }
     if (event.target.id === 'saveRequestChanges') { await saveRequestChanges(); return; }
     if (event.target.id === 'refreshOrders' || event.target.id === 'quickRefresh') { await refreshAll(); return; }
     if (event.target.id === 'refreshEmployees') { await loadEmployees().then(() => toast('Список сотрудников обновлён.')).catch(error => toast(error.message)); return; }
