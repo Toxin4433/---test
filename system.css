@@ -99,7 +99,7 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--gree
 @media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}}
 
 /* Карточки */
-.product-card,.contact-card,.contact-form-card,.business-cart-panel,.business-request-card,.config-controls-panel,.catalog-filters,.account-auth-card,.customer-dashboard,.tour-bridge-card,.card{background:var(--card-bg)!important;border:var(--card-border);border-radius:var(--radius-m)!important;box-shadow:none;color:var(--ink)}
+.product-card,.contact-card,.contact-form-card,.business-cart-panel,.business-request-card,.config-controls-panel,.catalog-filters,.tour-bridge-card,.card{background:var(--card-bg)!important;border:var(--card-border);border-radius:var(--radius-m)!important;box-shadow:none;color:var(--ink)}
 .product-card:hover{border-color:var(--green-600);box-shadow:var(--shadow);transform:none}
 
 /* Единая вводная часть внутренних страниц */
@@ -220,3 +220,15 @@ main .tour-hero .btn-outline:hover{background:var(--on-dark);border-color:var(--
 .main-nav .nav-tracking{display:none}
 @media(max-width:1239px){.main-nav.open .nav-tracking{display:flex}}
 @media(max-width:599px){.header-actions .tracking-header-link{display:none}}
+
+/* У карточек клиентского кабинета своя тёмная тема; общие белые карточки сайта её не переопределяют. */
+main.account-main .account-auth-card,
+main.account-main .customer-dashboard{background:linear-gradient(145deg,rgba(31,55,41,.96),rgba(19,38,27,.98))!important;border:1px solid rgba(205,230,210,.16)!important;border-radius:12px!important;box-shadow:0 22px 65px rgba(0,0,0,.2)!important;color:#edf4ed!important}
+main.account-main .crm-form label{color:#dbe5dc!important}
+main.account-main .crm-form input{background:rgba(7,18,12,.43)!important;color:#f3f6f2!important;border:1px solid rgba(226,240,229,.2)!important}
+main.account-main .crm-form input::placeholder{color:#74877a!important}
+main.account-main .crm-form input:focus{border-color:var(--leaf)!important;box-shadow:0 0 0 3px rgba(180,217,154,.13)!important}
+main.account-main .crm-primary-button{background:var(--leaf)!important;border-color:var(--leaf)!important;color:var(--forest-950)!important}
+main.account-main .crm-primary-button:hover{background:var(--leaf-hover)!important;border-color:var(--leaf-hover)!important}
+main.account-main .crm-message{background:rgba(180,217,154,.07)!important;color:#dce9dc!important;border-color:rgba(180,217,154,.25)!important}
+main.account-main .crm-message.is-error{background:rgba(160,63,54,.12)!important;color:#f1c2bd!important;border-color:rgba(224,139,130,.4)!important}
