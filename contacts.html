@@ -42,7 +42,7 @@
       <p class="contact-note">Банковские реквизиты и документы предоставляются компанией отдельно.</p>
     </div>
     <div class="contact-form-card" id="request"><h2>Запросить консультацию или расчёт</h2><p class="form-intro">Оставьте контакт и расскажите, какая продукция вас интересует. Поля со звёздочкой обязательны.</p>
-      <form data-demo-form>
+      <form data-request-form>
         <input type="hidden" name="product" value="">
         <div class="form-grid">
           <div class="form-field"><label for="name">Ваше имя *</label><input id="name" name="name" required autocomplete="name" placeholder="Имя"></div>
@@ -52,7 +52,7 @@
           <div class="form-field full"><label for="topic">Направление</label><select id="topic" name="topic"><option value="ПЭТ-преформы">ПЭТ-преформы</option><option value="ПЭТ-бутылки и тара">ПЭТ-бутылки и тара</option><option value="Полимерные ёмкости">Полимерные ёмкости</option><option value="ПЭТ-флекса">ПЭТ-флекса и переработка</option><option value="Термокеги и комплектующие">Термокеги и комплектующие</option><option value="Профили и пластиковые изделия">Профили и пластиковые изделия</option><option value="Изделие под заказ">Изделие под заказ</option><option value="Другое">Другое</option></select></div>
           <div class="form-field full"><label for="message">Комментарий</label><textarea id="message" name="message" placeholder="Какие изделия нужны, предполагаемый объём, требования, сроки…"></textarea></div>
         </div>
-        <label class="consent"><input type="checkbox" required><span>Я согласен(на) на обработку персональных данных. Перед публикацией формы необходимо разместить утверждённую политику конфиденциальности и настроить реальную отправку заявки.</span></label>
+        <label class="consent"><input type="checkbox" required><span>Я согласен(на) на обработку персональных данных. Форма направляет обращение в тестовую CRM; перед публичным запуском необходимо разместить утверждённую политику обработки персональных данных.</span></label>
         <button class="btn btn-dark" type="submit">Отправить запрос ↗</button><div class="form-status" role="status" aria-live="polite"></div>
       </form>
     </div>
@@ -70,4 +70,4 @@
 <button class="chat-launch" aria-label="Открыть ИИ-консультанта" aria-expanded="false">✦</button>
 <aside class="chat-panel" aria-label="ИИ-консультант" aria-hidden="true"><div class="chat-head"><div class="chat-head-title"><strong>ИИ-консультант</strong><span><i></i><b data-chat-status>Проверяем подключение…</b></span></div><button class="chat-close" aria-label="Закрыть чат">×</button></div><div class="chat-messages" data-chat-log aria-live="polite"><div class="chat-message bot-message">Здравствуйте! Я консультант компании «Новая Реальность». Помогу с вопросами о преформах, таре и ПЭТ-флексе.</div></div><div class="chat-quick-answers"><button type="button" data-chat-question="Какие изделия выпускает компания?">Ассортимент</button><button type="button" data-chat-question="Расскажите о ПЭТ-преформах и бутылках.">ПЭТ-продукция</button><button type="button" data-chat-question="Как работает литьё под давлением на термопластавтомате?">Технология</button><button type="button" data-chat-question="Как связаться с менеджером и запросить цену?">Заказать / связаться</button></div><form class="chat-input-form" data-chat-form><input type="text" data-chat-input maxlength="1000" placeholder="Напишите ваш вопрос…" aria-label="Ваш вопрос" required><button type="submit" aria-label="Отправить сообщение">➤</button></form><p class="chat-disclaimer">ИИ-консультант отвечает по информации о компании. Цены, наличие, сроки и технические параметры подтвердит менеджер.</p></aside>
 <script src="main.js"></script>
-<script type="module" src="business-center.js"></script></body></html>
+<script type="module" src="business-center.js"></script><script type="module" src="request-form.js"></script></body></html>
