@@ -41,7 +41,9 @@ function renderOrders(orders) {
     target.innerHTML = '<div class="crm-empty">Пока нет заявок, привязанных к вашему аккаунту.<br>Новый запрос можно оформить в Центре заказов после входа.</div>';
     return;
   }
-  target.innerHTML = orders.map(order => {
+  const active = orders.filter(order => order.status !== 'done');
+  const completed = orders.filter(order => order.status === 'done');
+  const cards = list => list.map(order => {
     const items = Array.isArray(order.items) ? order.items : [];
     const itemsMarkup = items.map(item => `<li>${escapeHtml(item.name || 'Позиция')} — ${escapeHtml(item.quantity || 1)} ${escapeHtml(item.unit || 'шт.')}</li>`).join('');
     return `<article class="customer-order-card">
@@ -51,6 +53,7 @@ function renderOrders(orders) {
       ${order.comment ? `<p><b>Ваш комментарий:</b> ${escapeHtml(order.comment)}</p>` : ''}
     </article>`;
   }).join('');
+  target.innerHTML = `<h2>Текущие заявки</h2>${cards(active) || '<p>Нет активных заявок.</p>'}<details><summary>История выполненных заказов (${completed.length})</summary>${cards(completed) || '<p>Пока нет выполненных заказов.</p>'}</details>`;
 }
 
 async function loadDashboard() {
