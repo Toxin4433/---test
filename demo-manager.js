@@ -131,6 +131,11 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './demo-data.js'
       <div class="detail-block"><h3>СОСТАВ ЗАПРОСА</h3><div class="detail-items">${itemsMarkup}</div></div>
       <div class="detail-block"><h3>КОММЕНТАРИЙ КЛИЕНТА</h3><p style="font-size:10px;line-height:1.7;color:#607780;white-space:pre-wrap">${safe(request.comment || 'Не указан')}</p></div>
       <div class="detail-block"><h3>ПРИЛОЖЕННЫЕ ФАЙЛЫ</h3>${attachmentMarkup}<p style="font-size:8px;color:#9b845f;line-height:1.5">В этой версии в CRM сохраняются только метаданные файлов, не сами документы.</p></div>
+      ${(() => {
+        const flow = request.status === 'done' ? ['new','progress','done'] : request.status === 'waiting' ? ['new','progress','waiting'] : request.status === 'cancelled' ? ['new','cancelled'] : request.status === 'progress' ? ['new','progress'] : ['new'];
+        const timeline = flow.map((status,index) => ({status,created_at:new Date(new Date(request.date).getTime()+index*3600000).toISOString()}));
+        return '<div class="detail-block"><h3>ИСТОРИЯ СТАТУСОВ · ДЕМО</h3><ol class="staff-order-timeline">' + timeline.map((entry,index) => '<li class="' + (index===timeline.length-1?'is-current':'') + '"><span class="staff-order-timeline-dot"></span><div class="staff-order-timeline-copy"><b>' + (STATUS[entry.status]?.label||entry.status) + '</b><time>' + fmtDateTime(entry.created_at) + '</time></div></li>').join('') + '</ol></div>';
+      })()}
       <div class="detail-block"><h3>ОБРАБОТКА ЗАЯВКИ</h3>
         <div class="detail-controls">
           <div class="detail-field"><label for="detailStatus">Статус</label><select id="detailStatus">${Object.entries(STATUS).map(([key, value]) => `<option value="${key}" ${request.status === key ? 'selected' : ''}>${value.label}</option>`).join('')}</select></div>
