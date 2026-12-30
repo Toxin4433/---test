@@ -201,3 +201,9 @@ main .hero h1{font-size:clamp(2.6rem,5.6vw,5.25rem);line-height:1;margin-bottom:
 main .custom-request .eyebrow,main .tour-hero .eyebrow{color:var(--leaf)}
 main .tour-hero .btn-outline{background:transparent;border-color:var(--on-dark-muted);color:var(--on-dark)}
 main .tour-hero .btn-outline:hover{background:var(--on-dark);border-color:var(--on-dark);color:var(--forest-950)}
+
+/* Главный экран: фокус на ПЭТ-преформе */
+.hero .hero-figure{background:radial-gradient(ellipse at 50% 50%,#284b3b 0%,#172b21 48%,#122219 76%);border:1px solid rgba(180,220,195,.13);align-items:center}
+.hero .hero-figure img{height:100%;width:100%;object-fit:contain;padding:8px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.3))}
+.hero .hero-figure figcaption{color:#d9e8dd;background:rgba(13,26,21,.75)}
+@media(max-width:860px){.hero .hero-figure{height:380px}}
