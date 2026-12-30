@@ -6,3 +6,5 @@ const demoClient={company_name:'ООО «Демо Пак»',contact_name:'Але
 export const getSupabase=async()=>({rpc:async(name)=>({data:name==='get_staff_orders'?orders:[],error:null}),from:()=>({select:()=>({order:async()=>({data:[{id:'demo-client',...demoClient}],error:null})})})});
 export const getActiveUserProfile=async()=>({profile:{role:'manager',full_name:'Демо менеджер'},user:{email:'demo@example.invalid'}});
 export const callAdminApi=async()=>({users:[]});
+
+export const formatOrderStatus=status=>({new:'Новая',progress:'В работе',waiting:'Ожидает клиента',done:'Завершена',cancelled:'Отменена'}[status]||status);
