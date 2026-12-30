@@ -1,0 +1,26 @@
+/* Единые переменные дизайн-системы «Новая Реальность». Меняйте цвета, шрифты и отступы только здесь. */
+@font-face{font-family:'Golos Text';font-style:normal;font-display:swap;font-weight:400 900;src:url('assets/fonts/golos-text-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-display:swap;font-weight:400 900;src:url('assets/fonts/golos-text-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Sofia Semi';font-style:normal;font-display:swap;font-weight:100 900;src:url('assets/fonts/sofia-sans-semi-condensed-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Sofia Semi';font-style:normal;font-display:swap;font-weight:100 900;src:url('assets/fonts/sofia-sans-semi-condensed-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+:root{
+  /* Цвета */
+  --forest-950:#0d1a15;--forest-900:#122219;--forest-800:#1a3025;--forest-700:#244234;
+  --green-600:#2b6e4c;--green-700:#20563b;--leaf:#b4d99a;--leaf-hover:#c9e7b3;
+  --paper:#fff;--mist:#f1f4f0;--mist-2:#e6ece5;--line:#d8e0d9;--line-dark:rgba(214,232,218,.16);
+  --ink:#16221c;--muted:#56665d;--on-dark:#eef4ef;--on-dark-muted:#a9bbb0;
+  /* Шрифты */
+  --font-body:'Golos Text',system-ui,Arial,sans-serif;
+  --font-head:'Sofia Semi','Golos Text',system-ui,Arial,sans-serif;
+  /* Отступы */
+  --s-1:8px;--s-2:16px;--s-3:24px;--s-4:32px;--s-5:48px;--s-6:clamp(56px,7vw,96px);
+  --container:1280px;--gutter:clamp(16px,3vw,40px);
+  /* Радиусы и тени */
+  --radius-s:6px;--radius-m:10px;--shadow:0 12px 32px rgba(13,26,21,.09);
+  /* Шапка */
+  --header-h:76px;
+  /* Заголовки */
+  --h1:clamp(2.4rem,5vw,4.5rem);--h2:clamp(1.9rem,3.4vw,3rem);--h3:1.4rem;
+  /* Кнопки, карточки, формы */
+  --btn-h:46px;--card-bg:var(--paper);--card-border:1px solid var(--line);--card-pad:var(--s-3);--field-h:48px;
+}
