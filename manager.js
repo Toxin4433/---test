@@ -241,8 +241,8 @@ import { getSupabase, getActiveUserProfile, callAdminApi } from './auth.js';
     button.disabled = true;
     button.textContent = 'Проверяем клиентскую базу…';
 
-    const digits = value => String(value || '').replace(/\\D/g, '');
-    const normalize = value => String(value || '').trim().toLocaleLowerCase('ru').replace(/[Ё]/g, 'Е').replace(/[^\\p{L}\\p{N}]+/gu, ' ');
+    const digits = value => String(value || '').replace(/\D/g, '');
+    const normalize = value => String(value || '').trim().toLocaleLowerCase('ru').replace(/[Ё]/g, 'Е').replace(/[^\p{L}\p{N}]+/gu, ' ');
 
     try {
       await loadClients();
