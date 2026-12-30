@@ -63,3 +63,14 @@
 @media(max-width:900px){.tracking-layout{grid-template-columns:1fr;gap:38px}.tracking-intro h1{font-size:clamp(3.2rem,10vw,5.2rem)}.tracking-search-card{max-width:650px}}
 @media(max-width:760px){.tracking-points{gap:12px 18px}.tracking-points span{font-size:.73rem}.tracking-help{align-items:flex-start;flex-direction:column}.tracking-help>a{white-space:normal}}
 @media(max-width:599px){.tracking-header-link{display:none}.tracking-hero{padding:52px 0 48px}.tracking-intro h1{margin:18px 0;font-size:clamp(2.8rem,12vw,4.2rem)}.tracking-intro>p{font-size:.9rem}.tracking-search-card{padding:23px 19px}.tracking-result-top{align-items:flex-start;flex-direction:column}.tracking-results-section{padding:34px 0 55px}.tracking-help{padding:22px 19px}}
+
+/* Навигация на мобильных устройствах и промоблок главной страницы. */
+.main-nav .nav-tracking{display:none}
+@media(max-width:1239px){.main-nav.open .nav-tracking{display:flex}}
+.order-tracking-promo{display:flex;align-items:center;justify-content:space-between;gap:26px;margin:34px 0 0;padding:27px 30px;border:1px solid rgba(180,217,154,.16);border-radius:10px;background:linear-gradient(115deg,#122219,#1a3025);color:#edf4ed}
+.order-tracking-promo>div>span{color:var(--leaf);font-size:.67rem;font-weight:800;letter-spacing:.14em}
+.order-tracking-promo h3{margin:8px 0 5px;color:#f1f5f0;font-size:1.35rem}
+.order-tracking-promo p{max-width:620px;color:#aabbb0;font-size:.84rem;line-height:1.65}
+.order-tracking-promo>a{display:inline-flex;align-items:center;gap:15px;flex:none;padding:13px 17px;border-radius:6px;background:var(--leaf);color:var(--forest-950);font-size:.82rem;font-weight:800}
+.order-tracking-promo>a b{font-size:1.1rem}
+@media(max-width:650px){.order-tracking-promo{align-items:flex-start;flex-direction:column;padding:23px 20px}.order-tracking-promo>a{width:100%;justify-content:space-between}}
