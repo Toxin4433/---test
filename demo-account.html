@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Демо-кабинет клиента ООО «Новая Реальность».">
+  <title>Личный кабинет — Новая Реальность</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand-emblem.svg">
+
+  <link rel="preload" href="assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css?v=ds1">
+  <link rel="stylesheet" href="styles.css?v=ds1">
+  <link rel="stylesheet" href="account.css?v=ds1">
+  <link rel="stylesheet" href="system.css?v=ds1">
+  <meta name="theme-color" content="#122219">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Новая Реальность — главная"><img src="assets/brand-emblem.svg" alt="" width="40" height="40"><span>Новая Реальность</span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="configurator.html">Конструктор</a>
+      <a href="tour.html">Экскурсия</a>
+      <a href="index.html#thermoplast">Технология</a>
+      <a href="index.html#production">Производство</a>
+      <a class="business-center-nav" data-business-cart-link href="business-center.html"><span>Центр заказов</span><b data-business-cart-count hidden>0</b></a>
+      <a href="contacts.html">Контакты</a>
+      <a href="account.html" class="active" aria-current="page">Личный кабинет</a>
+      <a class="nav-staff" href="manager.html">Для сотрудников</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-staff" href="manager.html" aria-label="Вход для сотрудников" title="Вход для сотрудников"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></a>
+      <a class="btn" href="index.html#request">Оставить заявку</a>
+      <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<main class="account-main">
+  <section class="account-hero"><div class="container"><span class="eyebrow">NR · CLIENT ACCOUNT</span><h1>Ваши заказы<br><em>в одном месте.</em></h1><p>Создайте аккаунт по желанию, чтобы видеть историю заявок и отслеживать их статус. Оформить заказ можно и без регистрации.</p></div></section>
+  <section class="container account-content">
+    <div class="crm-message" id="accountStatus" role="status" aria-live="polite" hidden></div>
+    <section class="account-auth-card" id="accountAuthPanel">
+      <div class="account-card-heading"><span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span><h2 id="authHeading">Войти в аккаунт</h2><p id="authIntro">Войдите, чтобы посмотреть свои заявки. Для входа сотрудника используйте отдельный портал.</p></div>
+      <div class="account-auth-tabs"><button type="button" class="active" data-auth-mode="login">Вход</button><button type="button" data-auth-mode="signup">Регистрация</button></div>
+      <form id="customerLoginForm" class="crm-form">
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="name@company.ru"></label>
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Ваш пароль"></label>
+        <button class="crm-primary-button" type="submit">Войти</button>
+      </form>
+      <form id="customerSignupForm" class="crm-form" hidden>
+        <label>Ваше имя<input name="full_name" autocomplete="name" required maxlength="100" placeholder="Как к вам обращаться"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="name@company.ru"></label>
+        <label>Пароль<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Не менее 8 символов"></label>
+        <label>Повторите пароль<input name="password_confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Повторите пароль"></label>
+        <button class="crm-primary-button" type="submit">Создать аккаунт</button>
+        <p class="crm-small-note">Регистрация необязательна. Создание аккаунта не требуется для отправки обычной заявки.</p>
+      </form>
+      <form id="passwordResetForm" class="crm-form" hidden>
+        <label>Новый пароль<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+        <button class="crm-primary-button" type="submit">Сохранить новый пароль</button>
+      </form>
+      <button type="button" class="crm-text-button" id="forgotPasswordButton">Забыли пароль?</button>
+    </section>
+
+    <section id="customerDashboard" class="customer-dashboard" hidden>
+      <div class="customer-dashboard-head"><div><span class="eyebrow">АККАУНТ КЛИЕНТА</span><h2>Здравствуйте, <span id="customerName">клиент</span>!</h2><p id="customerEmail"></p></div><button type="button" id="customerLogout" class="crm-outline-button">На сайт</button></div>
+      <div class="customer-orders-heading"><div><h3>История заявок</h3><p>Здесь отображаются заявки, оформленные после входа в ваш аккаунт.</p></div><a href="business-center.html" class="crm-primary-link">Новый запрос ↗</a></div>
+      <div id="customerOrders" class="customer-orders-list"><div class="crm-loading">Загружаем ваши заявки…</div></div>
+    </section>
+
+    <div class="account-help"><div><b>Оформляете запрос впервые?</b><p>Добавьте продукцию в Центре заказов, укажите имя и телефон или email — регистрация не обязательна.</p></div><a href="business-center.html">Перейти в Центр заказов ↗</a></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-col"><a class="brand" href="index.html" aria-label="Новая Реальность — главная"><img src="assets/brand-emblem.svg" alt="" width="40" height="40"><span>Новая Реальность</span></a><p>ПЭТ-преформы, бутылки, флаконы и тара. Переработка ПЭТ и производство флексы.</p></div>
+    <div class="footer-col"><h4>Продукция</h4><a href="catalog.html">Каталог</a><a href="configurator.html">Конструктор упаковки</a><a href="tour.html">Виртуальная экскурсия</a></div>
+    <div class="footer-col"><h4>Клиентам</h4><a href="business-center.html">Центр заказов</a><a href="account.html">Личный кабинет</a><a href="contacts.html">Контакты и реквизиты</a><a href="manager.html">Для сотрудников</a></div>
+    <div class="footer-col"><h4>Связаться</h4><a href="tel:+79921476101">+7 (992) 147-61-01</a><p>р. п. Городище, ул. Фрунзе, 1</p><p>Пн–Пт, 08:00–17:00</p></div>
+  </div>
+  <div class="footer-bottom"><span>© <span data-current-year>2026</span> ООО «Новая Реальность»</span><span>ОГРН 1233400010612, ИНН 3455057207</span></div>
+</div></footer>
+<script src="main.js"></script>
+<script type="module" src="demo-account.js"></script>
+</body>
+</html>
