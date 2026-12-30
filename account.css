@@ -74,3 +74,6 @@ main .crm-form input:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(18
   .account-help a{white-space:normal}
   .account-auth-card,.customer-dashboard{border-radius:8px}
 }
+.account-hero-points{display:flex;gap:12px 23px;flex-wrap:wrap;margin-top:27px}
+.account-hero-points span{color:#c6d4c8;font-size:.74rem;font-weight:650;letter-spacing:.025em}
+.account-hero-points span:first-letter{color:var(--leaf)}
